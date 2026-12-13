@@ -596,20 +596,20 @@ textarea.form-control{resize:vertical;min-height:60px}
   min-height:480px;padding-bottom:14px;z-index:2;
 }
 .home-planet-wrap{
-  position:absolute;top:43%;left:50%;transform:translate(-50%,-50%);
-  width:min(96dvh,920px);height:min(96dvh,920px);
-  display:flex;align-items:center;justify-content:center;z-index:1;
+  position:absolute;inset:0;width:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;z-index:1;pointer-events:auto;
 }
 .home-planet-glow{
-  position:absolute;inset:0%;border-radius:50%;pointer-events:none;
+  position:absolute;top:43%;left:50%;transform:translate(-50%,-50%);
+  width:min(76dvh,680px);height:min(76dvh,680px);border-radius:50%;pointer-events:none;
   background:
-    radial-gradient(circle at 46% 36%, rgba(56,189,248,.46) 0%, rgba(14,116,255,.32) 32%, rgba(2,56,170,.22) 52%, transparent 72%);
-  filter:blur(46px);
+    radial-gradient(circle at 46% 36%, rgba(56,189,248,.44) 0%, rgba(14,116,255,.28) 34%, rgba(2,56,170,.18) 54%, transparent 74%);
+  filter:blur(44px);
   animation:planetPulseGlow 5.5s ease-in-out infinite alternate;
 }
 @keyframes planetPulseGlow{
-  0%{opacity:.86;transform:scale(.98)}
-  100%{opacity:1;transform:scale(1.03)}
+  0%{opacity:.86;transform:translate(-50%,-50%) scale(.98)}
+  100%{opacity:1;transform:translate(-50%,-50%) scale(1.03)}
 }
 #home-planet-canvas{
   width:100%;height:100%;display:block;cursor:grab;position:relative;z-index:1;touch-action:none;
@@ -708,18 +708,44 @@ textarea.form-control{resize:vertical;min-height:60px}
   .home-dock-btn{border-bottom:1px solid rgba(56,189,248,.12)}
 }
 @media(max-width:768px){
-  .home-stage{min-height:calc(100dvh - var(--bottom-h) - 34px);gap:8px;padding:6px 0 4px;border-radius:14px}
-  .home-hero{min-height:0;justify-content:flex-end;padding:0 8px 10px}
-  .home-planet-wrap{
-    top:37%;
-    width:min(134vw,600px);height:min(134vw,600px);
+  .home-stage{
+    min-height:calc(100dvh - var(--bottom-h) - 18px);
+    margin:-10px -14px -8px;
+    border-radius:0 0 18px 18px;
+    gap:6px;padding:calc(10px + env(safe-area-inset-top)) 0 10px;
   }
-  .home-hud-card{padding:24px 16px 16px;border-radius:20px;gap:10px}
-  .home-eyebrow{font-size:9.5px;letter-spacing:.7px;padding:4px 11px;top:-13px}
-  .home-brand h2{font-size:30px;letter-spacing:7px;padding-left:7px}
-  .home-brand p{font-size:9.5px;letter-spacing:2.4px}
-  .home-cta-primary,.home-cta-secondary{flex:1;min-width:136px;justify-content:center;padding:10px 14px;font-size:13px}
+  .home-topbar{padding:0 12px;flex-wrap:nowrap}
+  .home-clock-pill{padding:5px 11px;font-size:11px}
+  .home-horizon-mountains{height:19%;min-height:95px}
+  .home-hero{min-height:0;justify-content:flex-end;padding:0 12px 10px}
+  .home-planet-glow{
+    top:34%;
+    width:min(82vw,340px);height:min(82vw,340px);
+  }
+  .home-hud-card{
+    padding:22px 14px 14px;border-radius:20px;gap:9px;max-width:100%;
+    background:linear-gradient(180deg, rgba(6,22,56,.72) 0%, rgba(3,12,34,.90) 100%);
+  }
+  .home-eyebrow{
+    font-size:9px;letter-spacing:.5px;padding:4px 10px;top:-12px;
+    max-width:calc(100% - 20px);overflow:hidden;text-overflow:ellipsis;
+  }
+  .home-eyebrow-icon{width:13px;height:13px;font-size:8px}
+  .home-brand h2{font-size:28px;letter-spacing:7px;padding-left:7px;margin-bottom:2px}
+  .home-brand p{font-size:9px;letter-spacing:2px}
+  .home-portfolio-pill{font-size:11.5px;padding:7px 10px;gap:4px 12px;border-radius:14px}
+  .home-pill-sep{display:none}
+  .home-actions{gap:8px;flex-wrap:nowrap}
+  .home-cta-primary,.home-cta-secondary{
+    flex:1;min-width:0;justify-content:center;
+    padding:10px 10px;font-size:12px;white-space:nowrap;
+  }
   .home-sections-dock{display:none}
+}
+@media(max-width:380px){
+  .home-planet-glow{top:32%;width:78vw;height:78vw}
+  .home-brand h2{font-size:24px;letter-spacing:5px;padding-left:5px}
+  .home-cta-primary,.home-cta-secondary{font-size:11.5px;padding:9px 8px}
 }
 
 /* ===== RESPONSIVE ===== */
@@ -2989,7 +3015,7 @@ function updateHomeSummary(p = null) {
   if (!pill) return;
   const data = p || calcPortfolio();
   if (!state.assets || state.assets.length === 0) {
-    pill.innerHTML = `<span>Активи ще не додано</span><span>•</span><span>Готовий до роботи</span>`;
+    pill.innerHTML = `<span>Активи ще не додано</span><span class="home-pill-sep">•</span><span>Готовий до роботи</span>`;
     return;
   }
   const pnlPct = data.totalCost > 0 ? (data.pnl / data.totalCost) * 100 : 0;
@@ -2998,9 +3024,9 @@ function updateHomeSummary(p = null) {
   const pctSign = data.pnl >= 0 ? '+' : '';
   pill.innerHTML = `
     <span>Портфель: <b>$${fmt(data.totalValue, 2)}</b></span>
-    <span>•</span>
+    <span class="home-pill-sep">•</span>
     <span class="${cls}">P&L: <b>${sign}$${fmt(Math.abs(data.pnl), 2)} (${pctSign}${pnlPct.toFixed(2)}%)</b></span>
-    <span>•</span>
+    <span class="home-pill-sep">•</span>
     <span>Активів: <b>${state.assets.length}</b></span>`;
 }
 
@@ -3640,7 +3666,12 @@ function updatePnlSummaryDisplay(idx) {
     lblEl.textContent = `Реальний P&L (${cfg.label}) • Δ ${deltaSign}$${fmt(Math.abs(periodDelta), 2)}${srcTag}`;
   }
 
-  const amount = target.diff;
+  let amount = target.diff;
+  if (_pnlChartMode === 'bar' && idx !== null && idx > 0 && _pnlBarsData[idx - 1]) {
+    amount = target.diff - _pnlBarsData[idx - 1].diff;
+  } else if (_pnlChartMode === 'bar' && idx === 0) {
+    amount = 0;
+  }
   const pct = target.baseCost > 0 ? (amount / target.baseCost) * 100 : 0;
   const sign = amount >= 0 ? '+' : '-';
   const pctSign = pct >= 0 ? '+' : '';
@@ -3731,19 +3762,34 @@ function drawPnlBarChartSVG() {
   const plotW = Math.max(40, w - padL - padR);
   const plotH = Math.max(40, h - padT - padB);
 
-  const vals = _pnlBarsData.map(b => b.diff);
-  const dataMin = Math.min(...vals);
-  const dataMax = Math.max(...vals);
-  let minV = Math.min(0, dataMin);
-  let maxV = Math.max(0, dataMax);
-  const rawSpan = maxV - minV;
-  const padSpan = rawSpan > 0.001 ? rawSpan * 0.14 : Math.max(1, Math.abs(dataMax) * 0.1 || 1);
-  minV -= padSpan;
-  maxV += padSpan;
+  // In 'bar' mode, each bar represents the interval P&L change (green up / red down);
+  // in 'line' mode, plot the cumulative P&L curve with tight auto-scaling.
+  const barDeltas = _pnlBarsData.map((b, i) => (i === 0 ? 0 : b.diff - _pnlBarsData[i - 1].diff));
+  const seriesVals = _pnlChartMode === 'bar' ? barDeltas : _pnlBarsData.map(b => b.diff);
+  const dataMin = Math.min(...seriesVals);
+  const dataMax = Math.max(...seriesVals);
+  let minV, maxV;
+  if (_pnlChartMode === 'bar') {
+    minV = Math.min(0, dataMin);
+    maxV = Math.max(0, dataMax);
+    const barSpan = maxV - minV;
+    const padSpan = barSpan > 0.001 ? barSpan * 0.16 : 1;
+    minV -= padSpan;
+    maxV += padSpan;
+  } else {
+    const rawSpan = dataMax - dataMin;
+    const padSpan = rawSpan > 0.001 ? rawSpan * 0.16 : Math.max(1, Math.abs(dataMax) * 0.08 || 1);
+    minV = dataMin - padSpan;
+    maxV = dataMax + padSpan;
+    // Include 0 baseline only if it is close enough not to squash the curve
+    if (minV > 0 && minV < rawSpan * 0.35) minV = -padSpan * 0.4;
+    if (maxV < 0 && Math.abs(maxV) < rawSpan * 0.35) maxV = padSpan * 0.4;
+  }
   const span = maxV - minV || 1;
 
   const yOf = v => padT + (1 - (v - minV) / span) * plotH;
   const zeroY = Math.max(padT, Math.min(padT + plotH, yOf(0)));
+  const zeroVisible = minV <= 0 && maxV >= 0;
 
   let html = '';
 
@@ -3756,8 +3802,10 @@ function drawPnlBarChartSVG() {
     html += `<text x="${w - padR + 6}" y="${(gy + 3).toFixed(1)}" fill="#64748b" font-size="9.5" font-family="system-ui, sans-serif">${formatAxisPnl(gVal)}</text>`;
   }
 
-  // Zero baseline
-  html += `<line x1="${padL}" y1="${zeroY.toFixed(1)}" x2="${w - padR}" y2="${zeroY.toFixed(1)}" stroke="rgba(148,163,184,0.34)" stroke-width="1" stroke-dasharray="3 3"/>`;
+  // Zero baseline (only when 0 is within visible Y range)
+  if (zeroVisible) {
+    html += `<line x1="${padL}" y1="${zeroY.toFixed(1)}" x2="${w - padR}" y2="${zeroY.toFixed(1)}" stroke="rgba(148,163,184,0.34)" stroke-width="1" stroke-dasharray="3 3"/>`;
+  }
 
   const count = _pnlBarsData.length;
   const slotW = plotW / count;
@@ -3825,11 +3873,11 @@ function drawPnlBarChartSVG() {
         </linearGradient>
       </defs>
     `;
-    _pnlBarsData.forEach((b, i) => {
-      const valY = yOf(b.diff);
-      const isPos = b.diff >= 0;
+    barDeltas.forEach((delta, i) => {
+      const valY = yOf(delta);
+      const isPos = delta >= 0;
       const top = isPos ? valY : zeroY;
-      const barH = Math.max(2, Math.abs(valY - zeroY));
+      const barH = Math.max(Math.abs(delta) < 0.001 ? 1.5 : 3, Math.abs(valY - zeroY));
       const x = padL + i * slotW + (slotW - barW) / 2;
       const fill = isPos ? 'url(#pnl-bar-pos)' : 'url(#pnl-bar-neg)';
       const isSelected = _selectedPnlBarIdx === i;
@@ -3843,15 +3891,17 @@ function drawPnlBarChartSVG() {
     });
   }
 
-  // Right Y-axis pill badge (shows hovered point when scrubbing, else live P&L)
+  // Right Y-axis pill badge (shows hovered point when scrubbing, else live P&L or latest bar delta)
   const activeIdx = (_selectedPnlBarIdx !== null && _pnlBarsData[_selectedPnlBarIdx])
     ? _selectedPnlBarIdx
     : _pnlBarsData.length - 1;
-  const activePt = _pnlBarsData[activeIdx];
-  const activeY = Math.max(padT + 9, Math.min(padT + plotH - 9, yOf(activePt.diff)));
-  const badgeCol = activePt.diff >= 0 ? '#10b981' : '#ef4444';
+  const activeVal = _pnlChartMode === 'bar'
+    ? (barDeltas[activeIdx] ?? 0)
+    : _pnlBarsData[activeIdx].diff;
+  const activeY = Math.max(padT + 9, Math.min(padT + plotH - 9, yOf(activeVal)));
+  const badgeCol = activeVal >= 0 ? '#10b981' : '#ef4444';
   html += `<rect x="${w - padR + 2}" y="${(activeY - 9).toFixed(1)}" width="${padR - 4}" height="18" rx="4" fill="${badgeCol}"/>`;
-  html += `<text x="${w - padR + 6}" y="${(activeY + 3.5).toFixed(1)}" fill="#ffffff" font-size="9.5" font-weight="700" font-family="system-ui, sans-serif">${formatAxisPnl(activePt.diff)}</text>`;
+  html += `<text x="${w - padR + 6}" y="${(activeY + 3.5).toFixed(1)}" fill="#ffffff" font-size="9.5" font-weight="700" font-family="system-ui, sans-serif">${formatAxisPnl(activeVal)}</text>`;
 
   // Bottom X-axis time labels
   const labelCount = Math.min(5, count);
@@ -5704,6 +5754,34 @@ function slerpGeoPoint(lat1, lon1, lat2, lon2, f) {
   return { lat: Math.asin(Math.max(-1, Math.min(1, y))), lon: Math.atan2(z, x) };
 }
 
+// Persistent endless live procedural candlestick stream (never resets or repeats)
+let _bgLastFrameMs = 0;
+let _bgStreamState = { left: [], right: [], mobile: [], particles: [], w: 0, h: 0, scrollL: 0, scrollR: 0, scrollM: 0 };
+
+function makeNextBgCandle(prevClose, minVal = -1, maxVal = 1) {
+  const open = prevClose;
+  // Soft mean reversion so stream stays gracefully inside its visual corridor
+  const pull = -open * 0.14;
+  const delta = (Math.random() - 0.48) * 0.42 + pull;
+  const close = Math.max(minVal, Math.min(maxVal, open + delta));
+  const bodyTop = Math.max(open, close);
+  const bodyBot = Math.min(open, close);
+  const high = Math.min(maxVal + 0.28, bodyTop + 0.06 + Math.random() * 0.24);
+  const low = Math.max(minVal - 0.28, bodyBot - 0.06 - Math.random() * 0.24);
+  return { o: open, c: close, targetC: close, h: high, l: low };
+}
+
+function seedBgCandles(count) {
+  const arr = [];
+  let c = (Math.random() - 0.5) * 0.5;
+  for (let i = 0; i < count; i++) {
+    const k = makeNextBgCandle(c);
+    arr.push(k);
+    c = k.c;
+  }
+  return arr;
+}
+
 function drawHomeBgCandles(nowMs) {
   const bg = document.getElementById('home-bg-candles');
   if (!bg) return;
@@ -5714,77 +5792,124 @@ function drawHomeBgCandles(nowMs) {
     bg.width = Math.round(w * dpr);
     bg.height = Math.round(h * dpr);
   }
+
+  const dt = _bgLastFrameMs ? Math.min(0.08, Math.max(0.001, (nowMs - _bgLastFrameMs) * 0.001)) : 0.016;
+  _bgLastFrameMs = nowMs;
+
+  if (_bgStreamState.left.length === 0) _bgStreamState.left = seedBgCandles(24);
+  if (_bgStreamState.right.length === 0) _bgStreamState.right = seedBgCandles(24);
+  if (_bgStreamState.mobile.length === 0) _bgStreamState.mobile = seedBgCandles(20);
+  if (_bgStreamState.particles.length === 0 || Math.abs(_bgStreamState.w - w) > 80) {
+    _bgStreamState.w = w;
+    _bgStreamState.h = h;
+    _bgStreamState.particles = Array.from({ length: w < 680 ? 18 : 34 }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      vy: 10 + Math.random() * 18,
+      vx: (Math.random() - 0.5) * 6,
+      r: 0.8 + Math.random() * 1.6,
+      alpha: 0.14 + Math.random() * 0.36,
+      phase: Math.random() * Math.PI * 2
+    }));
+  }
+
   const ctx = bg.getContext('2d');
   ctx.save();
   ctx.scale(dpr, dpr);
   ctx.clearRect(0, 0, w, h);
 
-  const t = nowMs * 0.001;
+  const renderLiveStream = (arr, scrollKey, startX, spanX, startY, endY, bandH, speedPx, maxAlpha) => {
+    const count = arr.length;
+    const stepX = spanX / (count - 1);
 
-  // Draw glowing blue candlestick wave stream
-  const drawCandleStream = (side) => {
-    const count = 24;
-    const isRight = side === 'right';
-    const startX = isRight ? w * 0.62 : -w * 0.02;
-    const spanX = w * 0.42;
-    const stepX = spanX / count;
-    const baseSlope = isRight ? -0.44 : -0.32;
-    const startY = isRight ? h * 0.62 : h * 0.80;
+    // Continuous smooth left scroll; push brand-new candle when oldest exits
+    _bgStreamState[scrollKey] += dt * speedPx;
+    while (_bgStreamState[scrollKey] >= stepX) {
+      _bgStreamState[scrollKey] -= stepX;
+      arr.shift();
+      const prev = arr[arr.length - 1];
+      arr.push(makeNextBgCandle(prev ? prev.c : 0));
+    }
 
+    // Live-tick the rightmost active candle smoothly
+    const live = arr[arr.length - 1];
+    if (live) {
+      if (Math.random() < dt * 1.8) {
+        live.targetC = Math.max(-1, Math.min(1, live.o + (Math.random() - 0.48) * 0.46));
+      }
+      live.c += (live.targetC - live.c) * Math.min(1, dt * 4.5);
+      if (live.c > live.h) live.h = live.c;
+      if (live.c < live.l) live.l = live.c;
+    }
+
+    const bodyW = Math.max(3.5, Math.min(8.5, stepX * 0.44));
     ctx.save();
     for (let i = 0; i < count; i++) {
+      const k = arr[i];
       const f = i / (count - 1);
-      const wave = Math.sin(t * 0.9 + i * 0.52 + (isRight ? 1.4 : 0)) * 12;
-      const x = startX + i * stepX + ((t * 6) % stepX);
-      const trendY = startY + (x - startX) * baseSlope + Math.sin(i * 0.72 + (isRight ? 0.8 : 0)) * 26 + wave;
-      const bodyH = 14 + Math.abs(Math.sin(i * 1.9 + t * 0.4)) * 34;
-      const wickH = bodyH + 18 + Math.abs(Math.cos(i * 1.3)) * 22;
-      const alpha = isRight
-        ? (0.10 + f * 0.48)
-        : (0.08 + (1 - Math.abs(f - 0.55) * 1.4) * 0.36);
-
+      const x = startX + i * stepX - _bgStreamState[scrollKey];
+      const edgeFade = Math.min(1, f * 4.5) * Math.min(1, (1 - f) * 5.0 + 0.15);
+      const alpha = maxAlpha * edgeFade;
       if (alpha <= 0.02) continue;
 
-      const bodyW = Math.max(4, Math.min(9, stepX * 0.42));
-      const isBright = Math.sin(i * 1.3 + t * 0.65) > -0.1;
+      const baseY = startY + (endY - startY) * ((x - startX) / Math.max(1, spanX));
+      const yO = baseY - k.o * bandH;
+      const yC = baseY - k.c * bandH;
+      const yH = baseY - k.h * bandH;
+      const yL = baseY - k.l * bandH;
+      const bull = k.c >= k.o;
+      const isLive = i === count - 1;
 
-      // Wick
-      ctx.strokeStyle = isBright
-        ? `rgba(56,189,248,${(alpha * 0.75).toFixed(2)})`
-        : `rgba(37,99,235,${(alpha * 0.6).toFixed(2)})`;
-      ctx.lineWidth = 1.2;
+      ctx.strokeStyle = bull
+        ? `rgba(125,211,252,${(alpha * 0.85).toFixed(2)})`
+        : `rgba(59,130,246,${(alpha * 0.65).toFixed(2)})`;
+      ctx.lineWidth = isLive ? 1.5 : 1.1;
       ctx.beginPath();
-      ctx.moveTo(x, trendY - wickH * 0.55);
-      ctx.lineTo(x, trendY + wickH * 0.45);
+      ctx.moveTo(x, yH);
+      ctx.lineTo(x, yL);
       ctx.stroke();
 
-      // Glowing candle body
-      if (isBright) {
-        ctx.shadowColor = 'rgba(56,189,248,0.85)';
-        ctx.shadowBlur = 10;
+      if (bull || isLive) {
+        ctx.shadowColor = isLive ? 'rgba(186,230,253,0.95)' : 'rgba(56,189,248,0.75)';
+        ctx.shadowBlur = isLive ? 14 : 9;
       } else {
         ctx.shadowBlur = 0;
       }
-      ctx.fillStyle = isBright
-        ? `rgba(125,211,252,${(alpha * 0.92).toFixed(2)})`
-        : `rgba(37,99,235,${(alpha * 0.78).toFixed(2)})`;
-      ctx.fillRect(x - bodyW / 2, trendY - bodyH * 0.5, bodyW, bodyH);
+      ctx.fillStyle = isLive
+        ? `rgba(224,242,254,${Math.min(1, alpha * 1.25).toFixed(2)})`
+        : (bull
+          ? `rgba(125,211,252,${(alpha * 0.92).toFixed(2)})`
+          : `rgba(37,99,235,${(alpha * 0.78).toFixed(2)})`);
+      const top = Math.min(yO, yC);
+      const bh = Math.max(3, Math.abs(yC - yO));
+      ctx.fillRect(x - bodyW / 2, top, bodyW, bh);
     }
     ctx.restore();
   };
 
-  drawCandleStream('left');
-  drawCandleStream('right');
+  if (w < 680) {
+    // Clean, balanced portrait mobile stream behind the planet
+    renderLiveStream(_bgStreamState.mobile, 'scrollM', -12, w + 24, h * 0.56, h * 0.24, h * 0.08, 12, 0.34);
+  } else {
+    // Dual flanking streams for desktop/tablet
+    renderLiveStream(_bgStreamState.left, 'scrollL', -10, w * 0.42, h * 0.78, h * 0.34, h * 0.11, 14, 0.46);
+    renderLiveStream(_bgStreamState.right, 'scrollR', w * 0.60, w * 0.42, h * 0.62, h * 0.18, h * 0.11, 16, 0.56);
+  }
 
-  // Subtle upward glowing dust particles
+  // Continuously drifting glowing dust particles (no synchronized wrap)
+  const t = nowMs * 0.001;
   ctx.shadowBlur = 0;
-  for (let i = 0; i < 28; i++) {
-    const px = ((i * 97.3 + Math.sin(t * 0.25 + i) * 18) % w + w) % w;
-    const py = ((h - ((t * (10 + (i % 6) * 4) + i * 53) % h)) + h) % h;
-    const a = 0.14 + 0.34 * (0.5 + 0.5 * Math.sin(t * 1.4 + i));
-    ctx.fillStyle = i % 2 === 0 ? `rgba(125,211,252,${a.toFixed(2)})` : `rgba(56,189,248,${(a * 0.85).toFixed(2)})`;
+  for (let i = 0; i < _bgStreamState.particles.length; i++) {
+    const p = _bgStreamState.particles[i];
+    p.y -= p.vy * dt;
+    p.x += (p.vx + Math.sin(t * 0.6 + p.phase) * 4) * dt;
+    if (p.y < -12) { p.y = h + 10; p.x = Math.random() * w; }
+    if (p.x < -12) p.x = w + 10;
+    if (p.x > w + 12) p.x = -10;
+    const a = p.alpha * (0.65 + 0.35 * Math.sin(t * 1.5 + p.phase));
+    ctx.fillStyle = i % 2 === 0 ? `rgba(186,230,253,${a.toFixed(2)})` : `rgba(56,189,248,${a.toFixed(2)})`;
     ctx.beginPath();
-    ctx.arc(px, py, 0.9 + (i % 3) * 0.55, 0, Math.PI * 2);
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
     ctx.fill();
   }
 
@@ -5796,32 +5921,36 @@ function drawHomePlanetFrame(nowMs) {
   const canvas = document.getElementById('home-planet-canvas');
   if (!canvas) return;
   const wrap = canvas.parentElement;
-  const size = Math.max(320, Math.min(960, wrap?.clientWidth || 640));
+  const w = Math.max(300, wrap?.clientWidth || window.innerWidth || 640);
+  const h = Math.max(360, wrap?.clientHeight || window.innerHeight || 560);
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-  if (canvas.width !== Math.round(size * dpr) || canvas.height !== Math.round(size * dpr)) {
-    canvas.width = Math.round(size * dpr);
-    canvas.height = Math.round(size * dpr);
+  if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
   }
 
   const ctx = canvas.getContext('2d');
   ctx.save();
   ctx.scale(dpr, dpr);
-  ctx.clearRect(0, 0, size, size);
+  ctx.clearRect(0, 0, w, h);
 
-  const cx = size / 2;
-  const cy = size / 2;
-  const R = size * 0.42;
+  const isMobile = window.innerWidth <= 768;
+  const cx = w / 2;
+  const cy = isMobile ? h * 0.34 : h * 0.43;
+  const R = isMobile
+    ? Math.min(w * 0.33, h * 0.25)
+    : Math.min(w * 0.28, h * 0.40);
   const tSec = nowMs * 0.001;
 
   // Normalized light direction (bright electric crown from top-center-left)
   const sunX = -0.32, sunY = 0.56, sunZ = 0.76;
 
-  // Deep space starfield
+  // Deep space starfield across full canvas
   for (let i = 0; i < PLANET_STARS.length; i++) {
     const s = PLANET_STARS[i];
-    const sx = s.x * size;
-    const sy = s.y * size;
+    const sx = s.x * w;
+    const sy = s.y * h;
     const dx = sx - cx, dy = sy - cy;
     if (dx * dx + dy * dy < (R * 1.03) * (R * 1.03)) continue;
     const alpha = 0.16 + 0.65 * (0.5 + 0.5 * Math.sin(tSec * s.speed + s.phase));
