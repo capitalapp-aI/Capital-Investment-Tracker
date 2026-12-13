@@ -553,110 +553,172 @@ textarea.form-control{resize:vertical;min-height:60px}
 .home-stage{
   min-height:calc(100dvh - 48px);
   display:flex;flex-direction:column;align-items:center;justify-content:space-between;
-  padding:4px 0 8px;gap:12px;position:relative;overflow:hidden;
+  padding:8px 0 10px;gap:12px;position:relative;overflow:hidden;
+  border-radius:18px;
+  background:
+    radial-gradient(ellipse 85% 65% at 50% 42%, rgba(2,102,255,.22) 0%, rgba(3,22,68,.55) 42%, rgba(2,6,18,.98) 78%),
+    linear-gradient(180deg, #020714 0%, #030d24 55%, #020817 100%);
+}
+.home-stage::before{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(circle at 18% 72%, rgba(14,165,233,.16) 0%, transparent 42%),
+    radial-gradient(circle at 82% 28%, rgba(37,99,235,.18) 0%, transparent 42%),
+    linear-gradient(180deg, transparent 58%, rgba(14,165,233,.14) 84%, rgba(2,8,23,.92) 100%);
+}
+.home-bg-fx{
+  position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden;
+}
+#home-bg-candles{
+  width:100%;height:100%;display:block;opacity:.88;
+}
+.home-horizon-mountains{
+  position:absolute;left:0;right:0;bottom:0;height:30%;min-height:140px;
+  pointer-events:none;z-index:1;
+}
+.home-horizon-mountains svg{
+  width:100%;height:100%;display:block;
 }
 .home-topbar{
   width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
-  position:relative;z-index:3;
+  position:relative;z-index:3;padding:0 12px;
 }
 .home-clock-pill{
   display:inline-flex;align-items:center;gap:8px;padding:6px 14px;
-  border-radius:999px;font-size:12px;font-weight:700;color:var(--text);
-  background:rgba(20,25,38,.65);backdrop-filter:blur(12px);
-  border:1px solid rgba(255,255,255,.12);letter-spacing:.6px;
+  border-radius:999px;font-size:12px;font-weight:700;color:#e0f2fe;
+  background:rgba(4,16,42,.68);backdrop-filter:blur(12px);
+  border:1px solid rgba(56,189,248,.28);letter-spacing:.6px;
+  box-shadow:0 0 18px rgba(14,165,233,.18);
 }
 .home-hero{
   flex:1;position:relative;width:100%;display:flex;flex-direction:column;
   align-items:center;justify-content:flex-end;text-align:center;
-  min-height:480px;padding-bottom:8px;
+  min-height:480px;padding-bottom:14px;z-index:2;
 }
 .home-planet-wrap{
-  position:absolute;top:46%;left:50%;transform:translate(-50%,-50%);
-  width:min(94dvh,900px);height:min(94dvh,900px);
+  position:absolute;top:43%;left:50%;transform:translate(-50%,-50%);
+  width:min(96dvh,920px);height:min(96dvh,920px);
   display:flex;align-items:center;justify-content:center;z-index:1;
 }
 .home-planet-glow{
-  position:absolute;inset:2%;border-radius:50%;pointer-events:none;
+  position:absolute;inset:0%;border-radius:50%;pointer-events:none;
   background:
-    radial-gradient(circle at 36% 32%, rgba(56,189,248,.34) 0%, rgba(99,102,241,.28) 38%, rgba(16,185,129,.12) 58%, transparent 74%);
-  filter:blur(42px);
+    radial-gradient(circle at 46% 36%, rgba(56,189,248,.46) 0%, rgba(14,116,255,.32) 32%, rgba(2,56,170,.22) 52%, transparent 72%);
+  filter:blur(46px);
+  animation:planetPulseGlow 5.5s ease-in-out infinite alternate;
+}
+@keyframes planetPulseGlow{
+  0%{opacity:.86;transform:scale(.98)}
+  100%{opacity:1;transform:scale(1.03)}
 }
 #home-planet-canvas{
   width:100%;height:100%;display:block;cursor:grab;position:relative;z-index:1;touch-action:none;
 }
 #home-planet-canvas:active{cursor:grabbing}
 .home-hud-card{
-  position:relative;z-index:2;width:100%;max-width:520px;
-  padding:20px 24px 18px;border-radius:22px;
-  background:linear-gradient(180deg, rgba(16,22,38,.58) 0%, rgba(11,15,26,.84) 100%);
-  backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%);
-  border:1px solid rgba(255,255,255,.14);
-  box-shadow:0 24px 60px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.14);
+  position:relative;z-index:2;width:100%;max-width:540px;
+  padding:28px 26px 20px;border-radius:24px;
+  background:linear-gradient(180deg, rgba(6,22,56,.78) 0%, rgba(3,12,34,.92) 100%);
+  backdrop-filter:blur(22px) saturate(155%);-webkit-backdrop-filter:blur(22px) saturate(155%);
+  border:1px solid rgba(56,189,248,.34);
+  box-shadow:
+    0 24px 64px rgba(0,0,0,.68),
+    0 0 38px rgba(14,165,233,.18),
+    inset 0 1px 0 rgba(186,230,253,.28),
+    inset 0 0 28px rgba(14,165,233,.08);
   display:flex;flex-direction:column;align-items:center;gap:12px;
 }
 .home-eyebrow{
-  display:inline-flex;align-items:center;gap:7px;padding:4px 11px;border-radius:999px;
-  font-size:10px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;
-  color:#a5b4fc;background:rgba(99,102,241,.14);border:1px solid rgba(99,102,241,.3);
+  position:absolute;top:-14px;left:50%;transform:translateX(-50%);
+  white-space:nowrap;
+  display:inline-flex;align-items:center;gap:7px;padding:5px 14px;border-radius:999px;
+  font-size:10.5px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;
+  color:#e0f2fe;
+  background:linear-gradient(180deg, rgba(8,32,78,.95) 0%, rgba(4,18,48,.96) 100%);
+  border:1px solid rgba(56,189,248,.48);
+  box-shadow:0 4px 18px rgba(14,165,233,.32), inset 0 1px 0 rgba(186,230,253,.35);
 }
-.home-eyebrow-dot{width:6px;height:6px;border-radius:50%;background:#38bdf8;box-shadow:0 0 8px #38bdf8}
+.home-eyebrow-icon{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:15px;height:15px;border-radius:4px;
+  background:linear-gradient(135deg,#0ea5e9,#2563eb);
+  color:#fff;font-size:9px;box-shadow:0 0 8px rgba(56,189,248,.65);
+}
 .home-brand h2{
-  font-size:38px;font-weight:900;letter-spacing:10px;text-transform:uppercase;line-height:1.08;
-  background:linear-gradient(135deg,#ffffff 10%,#c7d2fe 52%,#38bdf8 100%);
+  font-size:44px;font-weight:900;letter-spacing:11px;text-transform:uppercase;line-height:1.05;
+  background:linear-gradient(180deg,#ffffff 0%,#dbeafe 55%,#7dd3fc 100%);
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-  margin-bottom:4px;
+  filter:drop-shadow(0 0 22px rgba(56,189,248,.42));
+  margin-bottom:4px;padding-left:11px;
 }
 .home-brand p{
-  font-size:11px;letter-spacing:3.2px;text-transform:uppercase;color:var(--text-sec);font-weight:700;
+  font-size:11.5px;letter-spacing:3.6px;text-transform:uppercase;color:#93c5fd;font-weight:700;
 }
 .home-portfolio-pill{
   display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;
   padding:8px 16px;border-radius:999px;width:100%;
-  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);
-  font-size:12.5px;color:var(--text-sec);
+  background:rgba(14,165,233,.06);border:1px solid rgba(56,189,248,.22);
+  font-size:12.5px;color:#bfdbfe;
 }
 .home-portfolio-pill b{color:#fff;font-weight:700}
-.home-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;width:100%;margin-top:2px}
+.home-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;width:100%;margin-top:2px}
 .home-cta-primary{
-  padding:11px 22px;border-radius:12px;font-size:13.5px;font-weight:700;
-  background:linear-gradient(135deg,#6366f1 0%,#4f46e5 55%,#38bdf8 135%);
-  box-shadow:0 8px 24px rgba(99,102,241,.38);border:1px solid rgba(255,255,255,.18);
+  padding:11px 24px;border-radius:999px;font-size:13.5px;font-weight:700;color:#fff;
+  background:linear-gradient(135deg,#2563eb 0%,#0ea5e9 100%);
+  box-shadow:0 8px 26px rgba(14,165,233,.46), inset 0 1px 0 rgba(255,255,255,.32);
+  border:1px solid rgba(125,211,252,.45);
 }
-.home-cta-primary:hover{transform:translateY(-1px);box-shadow:0 10px 28px rgba(99,102,241,.5)}
+.home-cta-primary:hover{transform:translateY(-1px);box-shadow:0 10px 32px rgba(14,165,233,.65)}
 .home-cta-secondary{
-  padding:11px 18px;border-radius:12px;font-size:13.5px;font-weight:600;
-  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#fff;
+  padding:11px 20px;border-radius:999px;font-size:13.5px;font-weight:600;
+  background:rgba(6,22,52,.58);border:1px solid rgba(125,211,252,.32);color:#e0f2fe;
 }
-.home-cta-secondary:hover{background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.25)}
+.home-cta-secondary:hover{background:rgba(14,165,233,.18);border-color:rgba(125,211,252,.58);color:#fff}
 .home-sections-dock{
   position:relative;z-index:3;
-  width:100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;
-  padding-top:10px;border-top:1px solid rgba(255,255,255,.08);
+  width:calc(100% - 16px);max-width:1060px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;
+  border-radius:16px;overflow:hidden;
+  background:rgba(5,16,42,.74);backdrop-filter:blur(18px);
+  border:1px solid rgba(56,189,248,.24);
+  box-shadow:0 12px 34px rgba(0,0,0,.45), inset 0 1px 0 rgba(186,230,253,.14);
 }
 .home-dock-btn{
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
-  padding:11px 8px;border-radius:14px;cursor:pointer;
-  background:rgba(27,34,52,.72);backdrop-filter:blur(12px);
-  border:1px solid rgba(255,255,255,.1);color:var(--text-sec);
-  font-size:12px;font-weight:600;font-family:inherit;transition:all .16s;
+  position:relative;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  padding:11px 8px;border-radius:0;cursor:pointer;
+  background:transparent;border:none;border-right:1px solid rgba(56,189,248,.12);
+  color:#94a3b8;
+  font-size:11.5px;font-weight:600;font-family:inherit;transition:all .16s;
 }
-.home-dock-btn svg{width:19px;height:19px;color:var(--cyan);transition:transform .16s}
-.home-dock-btn:hover{border-color:rgba(99,102,241,.5);color:#fff;transform:translateY(-2px);background:rgba(99,102,241,.14)}
-.home-dock-btn:hover svg{transform:scale(1.08)}
+.home-dock-btn:last-child{border-right:none}
+.home-dock-btn svg{width:19px;height:19px;color:#7dd3fc;transition:transform .16s,color .16s}
+.home-dock-btn:hover,.home-dock-btn.active{
+  color:#e0f2fe;
+  background:linear-gradient(180deg, rgba(14,165,233,.18) 0%, rgba(37,99,235,.28) 100%);
+}
+.home-dock-btn:hover svg,.home-dock-btn.active svg{color:#38bdf8;transform:scale(1.08)}
+.home-dock-btn:first-child::after{
+  content:'';position:absolute;bottom:0;left:22%;right:22%;height:2px;
+  background:linear-gradient(90deg,transparent,#38bdf8,transparent);
+  box-shadow:0 0 10px #38bdf8;
+}
 @media(max-width:900px){
   .home-sections-dock{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .home-dock-btn{border-bottom:1px solid rgba(56,189,248,.12)}
 }
 @media(max-width:768px){
-  .home-stage{min-height:calc(100dvh - var(--bottom-h) - 34px);gap:8px;padding:0}
-  .home-hero{min-height:0;justify-content:flex-end;padding-bottom:6px}
+  .home-stage{min-height:calc(100dvh - var(--bottom-h) - 34px);gap:8px;padding:6px 0 4px;border-radius:14px}
+  .home-hero{min-height:0;justify-content:flex-end;padding:0 8px 10px}
   .home-planet-wrap{
-    top:39%;
-    width:min(130vw,580px);height:min(130vw,580px);
+    top:37%;
+    width:min(134vw,600px);height:min(134vw,600px);
   }
-  .home-hud-card{padding:16px 16px 14px;border-radius:20px;gap:10px}
-  .home-brand h2{font-size:28px;letter-spacing:7px}
-  .home-brand p{font-size:10px;letter-spacing:2.4px}
-  .home-cta-primary,.home-cta-secondary{flex:1;min-width:140px;justify-content:center;padding:10px 14px;font-size:13px}
+  .home-hud-card{padding:24px 16px 16px;border-radius:20px;gap:10px}
+  .home-eyebrow{font-size:9.5px;letter-spacing:.7px;padding:4px 11px;top:-13px}
+  .home-brand h2{font-size:30px;letter-spacing:7px;padding-left:7px}
+  .home-brand p{font-size:9.5px;letter-spacing:2.4px}
+  .home-cta-primary,.home-cta-secondary{flex:1;min-width:136px;justify-content:center;padding:10px 14px;font-size:13px}
   .home-sections-dock{display:none}
 }
 
@@ -779,6 +841,28 @@ textarea.form-control{resize:vertical;min-height:60px}
   <!-- ========== HOME / SPLASH ========== -->
   <section class="section active" id="section-home">
     <div class="home-stage">
+      <div class="home-bg-fx" aria-hidden="true">
+        <canvas id="home-bg-candles"></canvas>
+      </div>
+      <div class="home-horizon-mountains" aria-hidden="true">
+        <svg viewBox="0 0 1440 260" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="mtn-glow" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.28"/>
+              <stop offset="45%" stop-color="#051a40" stop-opacity="0.88"/>
+              <stop offset="100%" stop-color="#020817" stop-opacity="1"/>
+            </linearGradient>
+            <linearGradient id="mtn-rim" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.55"/>
+              <stop offset="50%" stop-color="#0284c7" stop-opacity="0.18"/>
+              <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.55"/>
+            </linearGradient>
+          </defs>
+          <path d="M0,185 L95,120 L180,152 L275,92 L365,148 L480,192 L620,212 L820,212 L970,182 L1095,128 L1190,158 L1285,84 L1375,134 L1440,110 L1440,260 L0,260 Z" fill="url(#mtn-glow)"/>
+          <path d="M0,185 L95,120 L180,152 L275,92 L365,148 L480,192 L620,212 L820,212 L970,182 L1095,128 L1190,158 L1285,84 L1375,134 L1440,110" fill="none" stroke="url(#mtn-rim)" stroke-width="1.6"/>
+          <path d="M0,210 L130,150 L240,195 L340,164 L455,216 L650,234 L860,232 L1020,195 L1145,152 L1260,188 L1350,140 L1440,178 L1440,260 L0,260 Z" fill="#020817" fill-opacity="0.92"/>
+        </svg>
+      </div>
       <div class="home-topbar">
         <span class="live-badge online" id="home-live-badge"><span class="live-dot"></span><span>LIVE РИНОК</span></span>
         <span class="home-clock-pill tabular" id="home-live-clock">--:--:--</span>
@@ -790,10 +874,10 @@ textarea.form-control{resize:vertical;min-height:60px}
           <canvas id="home-planet-canvas" aria-label="Інтерактивна 3D-планета"></canvas>
         </div>
         <div class="home-hud-card">
-          <div class="home-eyebrow"><span class="home-eyebrow-dot"></span>Твій капітал у реальному часі</div>
+          <div class="home-eyebrow"><span class="home-eyebrow-icon">↗</span>Твій капітал у глобальному масштабі</div>
           <div class="home-brand">
             <h2>CAPITAL</h2>
-            <p>Глобальний інвестиційний термінал</p>
+            <p>Глобальний інвестиційний трекер</p>
           </div>
           <div class="home-portfolio-pill tabular" id="home-portfolio-pill">
             <span>Завантаження портфеля…</span>
@@ -5536,9 +5620,9 @@ function pointInPoly(lat, lon, poly) {
 
 const PLANET_LAND_POINTS = (() => {
   const pts = [];
-  for (let lat = -58; lat <= 80; lat += 2.2) {
+  for (let lat = -58; lat <= 80; lat += 1.65) {
     const cosF = Math.max(0.28, Math.cos(lat * Math.PI / 180));
-    const lonStep = Math.max(2.2, 2.2 / cosF);
+    const lonStep = Math.max(1.65, 1.65 / cosF);
     for (let lon = -178; lon <= 178; lon += lonStep) {
       let inside = false;
       for (let i = 0; i < PLANET_CONTINENT_POLYS.length; i++) {
@@ -5549,7 +5633,7 @@ const PLANET_LAND_POINTS = (() => {
         pts.push({
           lat: lat * Math.PI / 180,
           lon: lon * Math.PI / 180,
-          isCity: hash > 0.905
+          isCity: hash > 0.895
         });
       }
     }
@@ -5620,7 +5704,95 @@ function slerpGeoPoint(lat1, lon1, lat2, lon2, f) {
   return { lat: Math.asin(Math.max(-1, Math.min(1, y))), lon: Math.atan2(z, x) };
 }
 
+function drawHomeBgCandles(nowMs) {
+  const bg = document.getElementById('home-bg-candles');
+  if (!bg) return;
+  const w = bg.clientWidth || window.innerWidth || 1200;
+  const h = bg.clientHeight || window.innerHeight || 720;
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  if (bg.width !== Math.round(w * dpr) || bg.height !== Math.round(h * dpr)) {
+    bg.width = Math.round(w * dpr);
+    bg.height = Math.round(h * dpr);
+  }
+  const ctx = bg.getContext('2d');
+  ctx.save();
+  ctx.scale(dpr, dpr);
+  ctx.clearRect(0, 0, w, h);
+
+  const t = nowMs * 0.001;
+
+  // Draw glowing blue candlestick wave stream
+  const drawCandleStream = (side) => {
+    const count = 24;
+    const isRight = side === 'right';
+    const startX = isRight ? w * 0.62 : -w * 0.02;
+    const spanX = w * 0.42;
+    const stepX = spanX / count;
+    const baseSlope = isRight ? -0.44 : -0.32;
+    const startY = isRight ? h * 0.62 : h * 0.80;
+
+    ctx.save();
+    for (let i = 0; i < count; i++) {
+      const f = i / (count - 1);
+      const wave = Math.sin(t * 0.9 + i * 0.52 + (isRight ? 1.4 : 0)) * 12;
+      const x = startX + i * stepX + ((t * 6) % stepX);
+      const trendY = startY + (x - startX) * baseSlope + Math.sin(i * 0.72 + (isRight ? 0.8 : 0)) * 26 + wave;
+      const bodyH = 14 + Math.abs(Math.sin(i * 1.9 + t * 0.4)) * 34;
+      const wickH = bodyH + 18 + Math.abs(Math.cos(i * 1.3)) * 22;
+      const alpha = isRight
+        ? (0.10 + f * 0.48)
+        : (0.08 + (1 - Math.abs(f - 0.55) * 1.4) * 0.36);
+
+      if (alpha <= 0.02) continue;
+
+      const bodyW = Math.max(4, Math.min(9, stepX * 0.42));
+      const isBright = Math.sin(i * 1.3 + t * 0.65) > -0.1;
+
+      // Wick
+      ctx.strokeStyle = isBright
+        ? `rgba(56,189,248,${(alpha * 0.75).toFixed(2)})`
+        : `rgba(37,99,235,${(alpha * 0.6).toFixed(2)})`;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(x, trendY - wickH * 0.55);
+      ctx.lineTo(x, trendY + wickH * 0.45);
+      ctx.stroke();
+
+      // Glowing candle body
+      if (isBright) {
+        ctx.shadowColor = 'rgba(56,189,248,0.85)';
+        ctx.shadowBlur = 10;
+      } else {
+        ctx.shadowBlur = 0;
+      }
+      ctx.fillStyle = isBright
+        ? `rgba(125,211,252,${(alpha * 0.92).toFixed(2)})`
+        : `rgba(37,99,235,${(alpha * 0.78).toFixed(2)})`;
+      ctx.fillRect(x - bodyW / 2, trendY - bodyH * 0.5, bodyW, bodyH);
+    }
+    ctx.restore();
+  };
+
+  drawCandleStream('left');
+  drawCandleStream('right');
+
+  // Subtle upward glowing dust particles
+  ctx.shadowBlur = 0;
+  for (let i = 0; i < 28; i++) {
+    const px = ((i * 97.3 + Math.sin(t * 0.25 + i) * 18) % w + w) % w;
+    const py = ((h - ((t * (10 + (i % 6) * 4) + i * 53) % h)) + h) % h;
+    const a = 0.14 + 0.34 * (0.5 + 0.5 * Math.sin(t * 1.4 + i));
+    ctx.fillStyle = i % 2 === 0 ? `rgba(125,211,252,${a.toFixed(2)})` : `rgba(56,189,248,${(a * 0.85).toFixed(2)})`;
+    ctx.beginPath();
+    ctx.arc(px, py, 0.9 + (i % 3) * 0.55, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  ctx.restore();
+}
+
 function drawHomePlanetFrame(nowMs) {
+  drawHomeBgCandles(nowMs);
   const canvas = document.getElementById('home-planet-canvas');
   if (!canvas) return;
   const wrap = canvas.parentElement;
@@ -5639,43 +5811,37 @@ function drawHomePlanetFrame(nowMs) {
 
   const cx = size / 2;
   const cy = size / 2;
-  const R = size * 0.43;
+  const R = size * 0.42;
   const tSec = nowMs * 0.001;
 
-  // Normalized sun light direction (top-left front)
-  const sunX = -0.58, sunY = 0.46, sunZ = 0.67;
+  // Normalized light direction (bright electric crown from top-center-left)
+  const sunX = -0.32, sunY = 0.56, sunZ = 0.76;
 
-  // Deep space starfield with color temperature & gentle twinkle
+  // Deep space starfield
   for (let i = 0; i < PLANET_STARS.length; i++) {
     const s = PLANET_STARS[i];
     const sx = s.x * size;
     const sy = s.y * size;
     const dx = sx - cx, dy = sy - cy;
-    if (dx * dx + dy * dy < (R * 1.04) * (R * 1.04)) continue;
-    const alpha = 0.18 + 0.62 * (0.5 + 0.5 * Math.sin(tSec * s.speed + s.phase));
-    ctx.fillStyle = `rgba(${s.col},${alpha.toFixed(2)})`;
+    if (dx * dx + dy * dy < (R * 1.03) * (R * 1.03)) continue;
+    const alpha = 0.16 + 0.65 * (0.5 + 0.5 * Math.sin(tSec * s.speed + s.phase));
+    ctx.fillStyle = `rgba(186,230,253,${alpha.toFixed(2)})`;
     ctx.beginPath();
     ctx.arc(sx, sy, s.r, 0, Math.PI * 2);
     ctx.fill();
-    if (s.r > 1.55) {
-      ctx.fillStyle = `rgba(${s.col},${(alpha * 0.25).toFixed(2)})`;
-      ctx.beginPath();
-      ctx.arc(sx, sy, s.r * 3.1, 0, Math.PI * 2);
-      ctx.fill();
-    }
   }
 
-  const drawOrbitRing = (frontHalf, ringScale, tiltRad, speed, colorFront, colorBack, satColors, dashed = false) => {
-    const steps = 140;
+  const drawOrbitRing = (frontHalf, ringScale, tiltRad, ryRatio, speed, colorFront, colorBack, satColors, dashed = false) => {
+    const steps = 150;
     const ringR = R * ringScale;
     ctx.save();
-    if (dashed) ctx.setLineDash([5, 7]);
+    if (dashed) ctx.setLineDash([4, 8]);
     ctx.beginPath();
     let started = false;
     for (let i = 0; i <= steps; i++) {
       const a = (i / steps) * Math.PI * 2;
       const rx = Math.cos(a) * ringR;
-      const ry0 = Math.sin(a) * ringR * 0.23;
+      const ry0 = Math.sin(a) * ringR * ryRatio;
       const rz0 = Math.sin(a) * ringR;
       const px = rx * Math.cos(tiltRad) - ry0 * Math.sin(tiltRad);
       const py = rx * Math.sin(tiltRad) + ry0 * Math.cos(tiltRad);
@@ -5688,72 +5854,78 @@ function drawHomePlanetFrame(nowMs) {
       }
     }
     ctx.strokeStyle = frontHalf ? colorFront : colorBack;
-    ctx.lineWidth = frontHalf ? 1.8 : 1.1;
+    ctx.lineWidth = frontHalf ? 2.0 : 1.15;
+    if (frontHalf && !dashed) {
+      ctx.shadowColor = '#0ea5e9';
+      ctx.shadowBlur = 12;
+    }
     ctx.stroke();
+    ctx.shadowBlur = 0;
     ctx.setLineDash([]);
 
     satColors.forEach((col, idx) => {
       const baseA = tSec * speed + idx * (Math.PI * 2 / satColors.length);
-      // Faint trailing wake
-      for (let tr = 6; tr >= 1; tr--) {
-        const a = baseA - tr * 0.045 * Math.sign(speed);
+      for (let tr = 8; tr >= 1; tr--) {
+        const a = baseA - tr * 0.042 * Math.sign(speed);
         const rx = Math.cos(a) * ringR;
-        const ry0 = Math.sin(a) * ringR * 0.23;
+        const ry0 = Math.sin(a) * ringR * ryRatio;
         const rz0 = Math.sin(a) * ringR;
         if ((rz0 >= 0) !== frontHalf) continue;
         const px = cx + rx * Math.cos(tiltRad) - ry0 * Math.sin(tiltRad);
         const py = cy + rx * Math.sin(tiltRad) + ry0 * Math.cos(tiltRad);
-        ctx.globalAlpha = (7 - tr) * 0.055;
+        ctx.globalAlpha = (9 - tr) * 0.06;
         ctx.fillStyle = col;
         ctx.beginPath();
-        ctx.arc(px, py, 2.2 + (7 - tr) * 0.25, 0, Math.PI * 2);
+        ctx.arc(px, py, 2.0 + (9 - tr) * 0.28, 0, Math.PI * 2);
         ctx.fill();
       }
       ctx.globalAlpha = 1;
       const rx = Math.cos(baseA) * ringR;
-      const ry0 = Math.sin(baseA) * ringR * 0.23;
+      const ry0 = Math.sin(baseA) * ringR * ryRatio;
       const rz0 = Math.sin(baseA) * ringR;
       if ((rz0 >= 0) === frontHalf) {
         const px = cx + rx * Math.cos(tiltRad) - ry0 * Math.sin(tiltRad);
         const py = cy + rx * Math.sin(tiltRad) + ry0 * Math.cos(tiltRad);
-        const g = ctx.createRadialGradient(px, py, 0, px, py, 12);
-        g.addColorStop(0, col);
-        g.addColorStop(1, 'rgba(56,189,248,0)');
+        const g = ctx.createRadialGradient(px, py, 0, px, py, 16);
+        g.addColorStop(0, '#ffffff');
+        g.addColorStop(0.28, col);
+        g.addColorStop(1, 'rgba(14,165,233,0)');
         ctx.fillStyle = g;
         ctx.beginPath();
-        ctx.arc(px, py, 12, 0, Math.PI * 2);
+        ctx.arc(px, py, 16, 0, Math.PI * 2);
         ctx.fill();
         ctx.fillStyle = '#ffffff';
         ctx.beginPath();
-        ctx.arc(px, py, 2.6, 0, Math.PI * 2);
+        ctx.arc(px, py, 2.8, 0, Math.PI * 2);
         ctx.fill();
       }
     });
     ctx.restore();
   };
 
-  // Back orbital rings
-  drawOrbitRing(false, 1.24, -0.28, 0.42, 'rgba(56,189,248,0.52)', 'rgba(99,102,241,0.18)', ['#38bdf8', '#10b981']);
-  drawOrbitRing(false, 1.15, 0.24, -0.32, 'rgba(129,140,248,0.36)', 'rgba(129,140,248,0.11)', ['#a5b4fc'], true);
+  // Back orbital rings (3 luminous electric-blue trajectories)
+  drawOrbitRing(false, 1.32, -0.34, 0.25, 0.48, 'rgba(56,189,248,0.82)', 'rgba(14,165,233,0.28)', ['#7dd3fc', '#38bdf8']);
+  drawOrbitRing(false, 1.21, 0.29, 0.21, -0.36, 'rgba(96,165,250,0.68)', 'rgba(37,99,235,0.22)', ['#bae6fd']);
+  drawOrbitRing(false, 1.14, -0.10, 0.31, 0.26, 'rgba(125,211,252,0.42)', 'rgba(56,189,248,0.14)', ['#e0f2fe'], true);
 
-  // Multi-layer outer atmospheric corona
-  const coronaGrad = ctx.createRadialGradient(cx - R * 0.14, cy - R * 0.14, R * 0.86, cx, cy, R * 1.22);
-  coronaGrad.addColorStop(0, 'rgba(56,189,248,0.36)');
-  coronaGrad.addColorStop(0.32, 'rgba(56,189,248,0.16)');
-  coronaGrad.addColorStop(0.65, 'rgba(99,102,241,0.12)');
-  coronaGrad.addColorStop(1, 'rgba(99,102,241,0)');
+  // Intense electric-blue atmospheric corona
+  const coronaGrad = ctx.createRadialGradient(cx, cy - R * 0.18, R * 0.80, cx, cy, R * 1.28);
+  coronaGrad.addColorStop(0, 'rgba(56,189,248,0.65)');
+  coronaGrad.addColorStop(0.22, 'rgba(14,116,255,0.42)');
+  coronaGrad.addColorStop(0.55, 'rgba(2,56,170,0.22)');
+  coronaGrad.addColorStop(1, 'rgba(2,18,64,0)');
   ctx.fillStyle = coronaGrad;
   ctx.beginPath();
-  ctx.arc(cx, cy, R * 1.22, 0, Math.PI * 2);
+  ctx.arc(cx, cy, R * 1.28, 0, Math.PI * 2);
   ctx.fill();
 
-  // Planet ocean sphere body with rich volumetric shading
-  const sphereGrad = ctx.createRadialGradient(cx - R * 0.38, cy - R * 0.36, R * 0.05, cx + R * 0.1, cy + R * 0.1, R * 1.12);
-  sphereGrad.addColorStop(0, '#1e4b8f');
-  sphereGrad.addColorStop(0.28, '#132d63');
-  sphereGrad.addColorStop(0.62, '#0b1636');
-  sphereGrad.addColorStop(0.88, '#060c1f');
-  sphereGrad.addColorStop(1, '#03060f');
+  // Holographic electric-sapphire ocean sphere
+  const sphereGrad = ctx.createRadialGradient(cx - R * 0.24, cy - R * 0.38, R * 0.04, cx + R * 0.08, cy + R * 0.12, R * 1.14);
+  sphereGrad.addColorStop(0, '#1d6ce8');
+  sphereGrad.addColorStop(0.24, '#0c43a8');
+  sphereGrad.addColorStop(0.58, '#041d58');
+  sphereGrad.addColorStop(0.86, '#020e30');
+  sphereGrad.addColorStop(1, '#010617');
   ctx.fillStyle = sphereGrad;
   ctx.beginPath();
   ctx.arc(cx, cy, R, 0, Math.PI * 2);
@@ -5765,9 +5937,9 @@ function drawHomePlanetFrame(nowMs) {
   ctx.arc(cx, cy, R - 0.5, 0, Math.PI * 2);
   ctx.clip();
 
-  // Subtle deep-ocean latitude/longitude graticule
-  ctx.strokeStyle = 'rgba(125,211,252,0.10)';
-  ctx.lineWidth = 0.8;
+  // Crisp holographic lat/lon grid
+  ctx.strokeStyle = 'rgba(56,189,248,0.16)';
+  ctx.lineWidth = 0.75;
   for (let m = 0; m < 18; m++) {
     const lon = (m / 18) * Math.PI * 2;
     ctx.beginPath();
@@ -5795,56 +5967,51 @@ function drawHomePlanetFrame(nowMs) {
     ctx.stroke();
   }
 
-  // High-resolution continent dots with day/night sunlight & city lights
-  const dotBase = Math.max(1.05, R * 0.0046);
+  // Dense holographic electric-cyan continent dot matrix
+  const dotBase = Math.max(1.0, R * 0.0044);
   for (let i = 0; i < PLANET_LAND_POINTS.length; i++) {
     const pt = PLANET_LAND_POINTS[i];
     const p = projectSpherePoint(pt.lat, pt.lon, _planetRotLon, _planetTiltLat, R, cx, cy);
     if (p.z <= 0) continue;
 
     const lit = Math.max(0, Math.min(1, p.nx * sunX + p.ny * sunY + p.nz * sunZ));
-    const depthFade = 0.25 + p.z * 0.75;
+    const depthFade = 0.28 + p.z * 0.72;
 
-    if (pt.isCity && lit < 0.35) {
-      // Warm golden night-side city glint
-      const twinkle = 0.65 + 0.35 * Math.sin(tSec * 2.1 + i);
-      ctx.fillStyle = `rgba(251,191,36,${(depthFade * (0.45 + (0.35 - lit)) * twinkle).toFixed(2)})`;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, dotBase * (0.95 + p.z * 0.65), 0, Math.PI * 2);
-      ctx.fill();
-    } else if (lit > 0.42) {
-      // Sunlit continent: crisp cyan / sky-blue glow
-      const a = Math.min(0.96, depthFade * (0.38 + lit * 0.62));
-      ctx.fillStyle = lit > 0.72
+    if (pt.isCity) {
+      const twinkle = 0.72 + 0.28 * Math.sin(tSec * 2.4 + i);
+      ctx.fillStyle = `rgba(224,242,254,${Math.min(1, depthFade * (0.65 + lit * 0.4) * twinkle).toFixed(2)})`;
+      const dsz = dotBase * (1.2 + p.z * 0.7);
+      ctx.fillRect(p.x - dsz / 2, p.y - dsz / 2, dsz, dsz);
+    } else if (lit > 0.36) {
+      const a = Math.min(0.98, depthFade * (0.48 + lit * 0.56));
+      ctx.fillStyle = lit > 0.68
         ? `rgba(186,230,253,${a.toFixed(2)})`
         : `rgba(56,189,248,${a.toFixed(2)})`;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, dotBase * (0.78 + p.z * 0.85), 0, Math.PI * 2);
-      ctx.fill();
+      const dsz = dotBase * (0.85 + p.z * 0.75);
+      ctx.fillRect(p.x - dsz / 2, p.y - dsz / 2, dsz, dsz);
     } else {
-      // Twilight / night side: deep indigo-teal
-      const a = Math.min(0.75, depthFade * (0.22 + lit * 0.45));
-      ctx.fillStyle = `rgba(79,114,225,${a.toFixed(2)})`;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, dotBase * (0.7 + p.z * 0.65), 0, Math.PI * 2);
-      ctx.fill();
+      const a = Math.min(0.82, depthFade * (0.28 + lit * 0.48));
+      ctx.fillStyle = `rgba(14,116,255,${a.toFixed(2)})`;
+      const dsz = dotBase * (0.72 + p.z * 0.6);
+      ctx.fillRect(p.x - dsz / 2, p.y - dsz / 2, dsz, dsz);
     }
   }
 
-  // Soft swirling high-altitude cloud haze arcs
+  // Luminous upper atmosphere flare wash
   ctx.save();
   ctx.globalCompositeOperation = 'screen';
-  const cloudGrad = ctx.createRadialGradient(cx - R * 0.28, cy - R * 0.28, R * 0.05, cx - R * 0.2, cy - R * 0.2, R * 0.78);
-  cloudGrad.addColorStop(0, 'rgba(186,230,253,0.14)');
-  cloudGrad.addColorStop(0.5, 'rgba(99,102,241,0.06)');
-  cloudGrad.addColorStop(1, 'rgba(56,189,248,0)');
+  const cloudGrad = ctx.createRadialGradient(cx - R * 0.16, cy - R * 0.56, R * 0.04, cx, cy - R * 0.25, R * 0.9);
+  cloudGrad.addColorStop(0, 'rgba(224,242,254,0.42)');
+  cloudGrad.addColorStop(0.32, 'rgba(56,189,248,0.22)');
+  cloudGrad.addColorStop(0.7, 'rgba(37,99,235,0.08)');
+  cloudGrad.addColorStop(1, 'rgba(14,165,233,0)');
   ctx.fillStyle = cloudGrad;
   ctx.beginPath();
   ctx.arc(cx, cy, R, 0, Math.PI * 2);
   ctx.fill();
   ctx.restore();
 
-  // Global geodesic financial network arcs (true spherical slerp)
+  // Global geodesic financial network arcs
   PLANET_ARCS.forEach(([iA, iB], arcIdx) => {
     const hA = PLANET_HUBS[iA];
     const hB = PLANET_HUBS[iB];
@@ -5853,7 +6020,7 @@ function drawHomePlanetFrame(nowMs) {
     for (let s = 0; s <= steps; s++) {
       const f = s / steps;
       const gp = slerpGeoPoint(hA.lat, hA.lon, hB.lat, hB.lon, f);
-      const lift = 1 + Math.sin(f * Math.PI) * 0.11;
+      const lift = 1 + Math.sin(f * Math.PI) * 0.12;
       arcPts.push(projectSpherePoint(gp.lat, gp.lon, _planetRotLon, _planetTiltLat, R * lift, cx, cy));
     }
 
@@ -5866,12 +6033,11 @@ function drawHomePlanetFrame(nowMs) {
         else ctx.lineTo(p.x, p.y);
       } else pen = false;
     }
-    ctx.strokeStyle = arcIdx % 2 === 0 ? 'rgba(52,211,153,0.48)' : 'rgba(56,189,248,0.45)';
-    ctx.lineWidth = 1.45;
+    ctx.strokeStyle = arcIdx % 2 === 0 ? 'rgba(186,230,253,0.68)' : 'rgba(56,189,248,0.58)';
+    ctx.lineWidth = 1.35;
     ctx.stroke();
 
-    // Glowing traveling pulse with short fade trail
-    const pulseNorm = (tSec * 0.48 + arcIdx * 0.21) % 1;
+    const pulseNorm = (tSec * 0.55 + arcIdx * 0.21) % 1;
     for (let tr = 4; tr >= 0; tr--) {
       const fn = (pulseNorm - tr * 0.025 + 1) % 1;
       const pPos = fn * steps;
@@ -5882,58 +6048,59 @@ function drawHomePlanetFrame(nowMs) {
       if (p0.z > 0.04 && p1.z > 0.04) {
         const px = p0.x + (p1.x - p0.x) * frac;
         const py = p0.y + (p1.y - p0.y) * frac;
-        ctx.fillStyle = tr === 0 ? '#ffffff' : (arcIdx % 2 === 0 ? '#34d399' : '#38bdf8');
-        ctx.globalAlpha = tr === 0 ? 1 : (5 - tr) * 0.16;
+        ctx.fillStyle = tr === 0 ? '#ffffff' : '#7dd3fc';
+        ctx.globalAlpha = tr === 0 ? 1 : (5 - tr) * 0.18;
         ctx.beginPath();
-        ctx.arc(px, py, tr === 0 ? 2.6 : 2.1, 0, Math.PI * 2);
+        ctx.arc(px, py, tr === 0 ? 2.8 : 2.1, 0, Math.PI * 2);
         ctx.fill();
       }
     }
     ctx.globalAlpha = 1;
   });
 
-  // Pulsing financial hub beacons
+  // Pulsing financial hub beacons (electric cyan/white nodes)
   PLANET_HUBS.forEach((hub, idx) => {
     const p = projectSpherePoint(hub.lat, hub.lon, _planetRotLon, _planetTiltLat, R, cx, cy);
     if (p.z <= 0.08) return;
-    const wave = (tSec * 0.9 + idx * 0.37) % 1;
-    ctx.strokeStyle = hub.col;
-    ctx.globalAlpha = (1 - wave) * 0.65 * Math.min(1, p.z * 1.4);
+    const wave = (tSec * 0.95 + idx * 0.37) % 1;
+    ctx.strokeStyle = '#7dd3fc';
+    ctx.globalAlpha = (1 - wave) * 0.78 * Math.min(1, p.z * 1.4);
     ctx.lineWidth = 1.3;
     ctx.beginPath();
-    ctx.arc(p.x, p.y, 4 + wave * 14, 0, Math.PI * 2);
+    ctx.arc(p.x, p.y, 4 + wave * 15, 0, Math.PI * 2);
     ctx.stroke();
 
     ctx.globalAlpha = 1;
-    const hg = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, 9);
-    hg.addColorStop(0, hub.col);
-    hg.addColorStop(1, 'rgba(56,189,248,0)');
+    const hg = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, 12);
+    hg.addColorStop(0, '#e0f2fe');
+    hg.addColorStop(0.35, '#38bdf8');
+    hg.addColorStop(1, 'rgba(14,165,233,0)');
     ctx.fillStyle = hg;
     ctx.beginPath();
-    ctx.arc(p.x, p.y, 9, 0, Math.PI * 2);
+    ctx.arc(p.x, p.y, 12, 0, Math.PI * 2);
     ctx.fill();
 
     ctx.fillStyle = '#ffffff';
     ctx.beginPath();
-    ctx.arc(p.x, p.y, 2.3, 0, Math.PI * 2);
+    ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
     ctx.fill();
   });
 
-  // Inner Fresnel atmospheric rim & shadow depth
-  const shadowGrad = ctx.createRadialGradient(cx - R * 0.38, cy - R * 0.36, R * 0.45, cx, cy, R);
+  // Inner Fresnel electric-cyan rim glow
+  const shadowGrad = ctx.createRadialGradient(cx - R * 0.25, cy - R * 0.32, R * 0.45, cx, cy, R);
   shadowGrad.addColorStop(0, 'rgba(0,0,0,0)');
-  shadowGrad.addColorStop(0.75, 'rgba(3,7,18,0.18)');
-  shadowGrad.addColorStop(1, 'rgba(3,7,18,0.62)');
+  shadowGrad.addColorStop(0.74, 'rgba(2,10,34,0.18)');
+  shadowGrad.addColorStop(1, 'rgba(1,6,22,0.58)');
   ctx.fillStyle = shadowGrad;
   ctx.beginPath();
   ctx.arc(cx, cy, R, 0, Math.PI * 2);
   ctx.fill();
 
-  const fresnel = ctx.createRadialGradient(cx, cy, R * 0.72, cx, cy, R);
+  const fresnel = ctx.createRadialGradient(cx, cy, R * 0.68, cx, cy, R);
   fresnel.addColorStop(0, 'rgba(56,189,248,0)');
-  fresnel.addColorStop(0.8, 'rgba(56,189,248,0.12)');
-  fresnel.addColorStop(0.95, 'rgba(125,211,252,0.42)');
-  fresnel.addColorStop(1, 'rgba(186,230,253,0.65)');
+  fresnel.addColorStop(0.76, 'rgba(14,165,233,0.18)');
+  fresnel.addColorStop(0.93, 'rgba(56,189,248,0.62)');
+  fresnel.addColorStop(1, 'rgba(224,242,254,0.92)');
   ctx.fillStyle = fresnel;
   ctx.beginPath();
   ctx.arc(cx, cy, R, 0, Math.PI * 2);
@@ -5941,16 +6108,31 @@ function drawHomePlanetFrame(nowMs) {
 
   ctx.restore();
 
-  // Crisp luminous atmosphere ring
-  ctx.strokeStyle = 'rgba(125,211,252,0.52)';
-  ctx.lineWidth = 1.6;
+  // Intense electric-blue atmospheric crown flare along upper limb
+  const flareGrad = ctx.createRadialGradient(cx - R * 0.08, cy - R * 0.96, 1, cx - R * 0.08, cy - R * 0.96, R * 0.48);
+  flareGrad.addColorStop(0, 'rgba(224,242,254,0.82)');
+  flareGrad.addColorStop(0.28, 'rgba(56,189,248,0.42)');
+  flareGrad.addColorStop(1, 'rgba(14,165,233,0)');
+  ctx.fillStyle = flareGrad;
+  ctx.beginPath();
+  ctx.arc(cx - R * 0.08, cy - R * 0.96, R * 0.48, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Crisp glowing atmosphere ring
+  ctx.save();
+  ctx.shadowColor = '#38bdf8';
+  ctx.shadowBlur = 16;
+  ctx.strokeStyle = 'rgba(186,230,253,0.85)';
+  ctx.lineWidth = 1.9;
   ctx.beginPath();
   ctx.arc(cx, cy, R, 0, Math.PI * 2);
   ctx.stroke();
+  ctx.restore();
 
   // Front orbital rings
-  drawOrbitRing(true, 1.24, -0.28, 0.42, 'rgba(56,189,248,0.52)', 'rgba(99,102,241,0.18)', ['#38bdf8', '#10b981']);
-  drawOrbitRing(true, 1.15, 0.24, -0.32, 'rgba(129,140,248,0.36)', 'rgba(129,140,248,0.11)', ['#a5b4fc'], true);
+  drawOrbitRing(true, 1.32, -0.34, 0.25, 0.48, 'rgba(56,189,248,0.82)', 'rgba(14,165,233,0.28)', ['#7dd3fc', '#38bdf8']);
+  drawOrbitRing(true, 1.21, 0.29, 0.21, -0.36, 'rgba(96,165,250,0.68)', 'rgba(37,99,235,0.22)', ['#bae6fd']);
+  drawOrbitRing(true, 1.14, -0.10, 0.31, 0.26, 'rgba(125,211,252,0.42)', 'rgba(56,189,248,0.14)', ['#e0f2fe'], true);
 
   ctx.restore();
 }
