@@ -3652,11 +3652,6 @@ function updatePnlSummaryDisplay(idx) {
   }
 
   let amount = target.diff;
-  if (_pnlChartMode === 'bar' && idx !== null && idx > 0 && _pnlBarsData[idx - 1]) {
-    amount = target.diff - _pnlBarsData[idx - 1].diff;
-  } else if (_pnlChartMode === 'bar' && idx === 0) {
-    amount = 0;
-  }
   const pct = target.baseCost > 0 ? (amount / target.baseCost) * 100 : 0;
   const sign = amount >= 0 ? '+' : '-';
   const pctSign = pct >= 0 ? '+' : '';
@@ -3747,26 +3742,24 @@ function drawPnlBarChartSVG() {
   const plotW = Math.max(40, w - padL - padR);
   const plotH = Math.max(40, h - padT - padB);
 
-  // In 'bar' mode, each bar represents the interval P&L change (green up / red down);
-  // in 'line' mode, plot the cumulative P&L curve with tight auto-scaling.
-  const barDeltas = _pnlBarsData.map((b, i) => (i === 0 ? 0 : b.diff - _pnlBarsData[i - 1].diff));
-  const seriesVals = _pnlChartMode === 'bar' ? barDeltas : _pnlBarsData.map(b => b.diff);
+  // Plot real portfolio P&L (b.diff) in both 'bar' and 'line' modes
+  const seriesVals = _pnlBarsData.map(b => b.diff);
   const dataMin = Math.min(...seriesVals);
   const dataMax = Math.max(...seriesVals);
   let minV, maxV;
   if (_pnlChartMode === 'bar') {
     minV = Math.min(0, dataMin);
     maxV = Math.max(0, dataMax);
-    const barSpan = maxV - minV;
-    const padSpan = barSpan > 0.001 ? barSpan * 0.16 : 1;
-    minV -= padSpan;
-    maxV += padSpan;
+    const barSpan = maxV - minV || 1;
+    if (dataMin < 0) minV -= barSpan * 0.12;
+    if (dataMax > 0) maxV += barSpan * 0.12;
+    if (dataMin >= 0) minV = -barSpan * 0.04;
+    if (dataMax <= 0) maxV = barSpan * 0.04;
   } else {
     const rawSpan = dataMax - dataMin;
     const padSpan = rawSpan > 0.001 ? rawSpan * 0.16 : Math.max(1, Math.abs(dataMax) * 0.08 || 1);
     minV = dataMin - padSpan;
     maxV = dataMax + padSpan;
-    // Include 0 baseline only if it is close enough not to squash the curve
     if (minV > 0 && minV < rawSpan * 0.35) minV = -padSpan * 0.4;
     if (maxV < 0 && Math.abs(maxV) < rawSpan * 0.35) maxV = padSpan * 0.4;
   }
@@ -3858,11 +3851,12 @@ function drawPnlBarChartSVG() {
         </linearGradient>
       </defs>
     `;
-    barDeltas.forEach((delta, i) => {
-      const valY = yOf(delta);
-      const isPos = delta >= 0;
+    _pnlBarsData.forEach((b, i) => {
+      const val = b.diff;
+      const valY = yOf(val);
+      const isPos = val >= 0;
       const top = isPos ? valY : zeroY;
-      const barH = Math.max(Math.abs(delta) < 0.001 ? 1.5 : 3, Math.abs(valY - zeroY));
+      const barH = Math.max(2, Math.abs(valY - zeroY));
       const x = padL + i * slotW + (slotW - barW) / 2;
       const fill = isPos ? 'url(#pnl-bar-pos)' : 'url(#pnl-bar-neg)';
       const isSelected = _selectedPnlBarIdx === i;
@@ -3876,13 +3870,11 @@ function drawPnlBarChartSVG() {
     });
   }
 
-  // Right Y-axis pill badge (shows hovered point when scrubbing, else live P&L or latest bar delta)
+  // Right Y-axis pill badge (shows hovered point when scrubbing, else live portfolio P&L)
   const activeIdx = (_selectedPnlBarIdx !== null && _pnlBarsData[_selectedPnlBarIdx])
     ? _selectedPnlBarIdx
     : _pnlBarsData.length - 1;
-  const activeVal = _pnlChartMode === 'bar'
-    ? (barDeltas[activeIdx] ?? 0)
-    : _pnlBarsData[activeIdx].diff;
+  const activeVal = _pnlBarsData[activeIdx].diff;
   const activeY = Math.max(padT + 9, Math.min(padT + plotH - 9, yOf(activeVal)));
   const badgeCol = activeVal >= 0 ? '#10b981' : '#ef4444';
   html += `<rect x="${w - padR + 2}" y="${(activeY - 9).toFixed(1)}" width="${padR - 4}" height="18" rx="4" fill="${badgeCol}"/>`;
