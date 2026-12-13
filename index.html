@@ -3274,16 +3274,8 @@ function getFirstInvestmentTimestamp() {
 
 function getEffectivePnlWindow(period, now) {
   const cfg = PNL_PERIOD_CONFIG[period] || PNL_PERIOD_CONFIG['1D'];
-  const rawStart = now - cfg.ms;
-  const firstTsRaw = getFirstInvestmentTimestamp();
-  const firstTs = firstTsRaw ? Math.min(firstTsRaw, now) : null;
-  const clampedToStart = Boolean(firstTs && firstTs > rawStart);
-  const startMs = clampedToStart ? firstTs : rawStart;
-  const spanMs = Math.max(1000, now - startMs);
-  const buckets = (clampedToStart && spanMs < 10 * 60 * 1000)
-    ? Math.max(2, Math.min(cfg.buckets, Math.ceil(spanMs / 60000) + 2))
-    : cfg.buckets;
-  return { cfg, startMs, endMs: now, spanMs, buckets, clampedToStart };
+  const startMs = now - cfg.ms;
+  return { cfg, startMs, endMs: now, spanMs: cfg.ms, buckets: cfg.buckets, clampedToStart: false };
 }
 
 function chooseKlineParams(spanMs, fallbackCfg) {
@@ -3540,70 +3532,63 @@ async function fetchPortfolioHistoricalPnl(period) {
   const win = getEffectivePnlWindow(period, now);
   const cached = _pnlHistCache[period];
   if (cached && now - cached.ts < 45000) return cached.points;
-  if (_pnlHistPending[period] || !navigator.onLine || (state.assets.length === 0 && state.operations.length === 0)) return null;
+  if (_pnlHistPending[period] || !navigator.onLine || state.assets.length === 0) return null;
 
   _pnlHistPending[period] = true;
   try {
-    const timeline = buildPortfolioTimeline(now);
     const klineParams = chooseKlineParams(win.spanMs, win.cfg);
+    const trackedAssets = [...state.assets]
+      .sort((a, b) => (b.quantity * b.currentPrice) - (a.quantity * a.currentPrice))
+      .slice(0, 25);
 
-    const klinesByKey = {};
+    const klinesById = {};
     let marketAssets = 0;
-    const trackedKeys = timeline.keys.slice(0, 25);
 
     await Promise.all(
-      trackedKeys.map(async key => {
-        const meta = timeline.metaByKey[key];
-        if (!meta) return;
-        const sym = resolveSymbol(meta);
+      trackedAssets.map(async a => {
+        const sym = resolveSymbol(a);
         if (STABLECOINS.has(sym)) {
           marketAssets++;
           return;
         }
-        const klRaw = await fetchExchangeKlines(meta, klineParams.interval, klineParams.limit).catch(() => null);
+        const klRaw = await fetchExchangeKlines(a, klineParams.interval, klineParams.limit).catch(() => null);
         if (!klRaw || klRaw.length < 2) return;
 
         const kl = klRaw
           .filter(c => isFinite(c.t) && isFinite(c.c) && c.c > 0)
-          .sort((a, b) => a.t - b.t);
+          .sort((x, y) => x.t - y.t);
         if (kl.length < 2) return;
 
-        // Sanity-check against live price to prevent mismatched/stale proxy series from causing fake P&L jumps
-        const livePrice = Number(meta.currentPrice) || 0;
+        // Sanity-check against live price to prevent mismatched/stale proxy series
+        const livePrice = Number(a.currentPrice) || 0;
         const lastClose = kl[kl.length - 1].c;
         if (livePrice > 0 && lastClose > 0) {
           const relDiff = Math.abs(lastClose - livePrice) / livePrice;
           if (relDiff > 0.25) return;
         }
 
-        klinesByKey[key] = kl;
+        klinesById[a.id] = kl;
         marketAssets++;
       })
     );
 
     const source = marketAssets === 0
       ? 'fallback'
-      : (marketAssets >= trackedKeys.length ? 'market' : 'partial');
+      : (marketAssets >= state.assets.length ? 'market' : 'partial');
 
     const bucketMs = win.spanMs / win.buckets;
     const points = [];
 
     for (let i = 0; i < win.buckets; i++) {
-      const t = (win.clampedToStart && i === 0)
-        ? win.startMs
-        : (i === win.buckets - 1 ? now : win.startMs + (i + 1) * bucketMs);
-
-      const holdings = evalHoldingsAt(timeline, t);
+      const t = i === win.buckets - 1 ? now : win.startMs + (i + 1) * bucketMs;
       let totalVal = 0;
       let totalCost = 0;
 
-      holdings.forEach(h => {
-        totalCost += h.cost;
-        const meta = timeline.metaByKey[h.key];
-        const price = (win.clampedToStart && i === 0 && Math.abs(t - h.firstTs) < 5000)
-          ? (h.buyPrice || h.avgPrice || meta.currentPrice || 0)
-          : getAssetPriceAt(meta, klinesByKey[h.key], h, t, now);
-        totalVal += h.qty * price;
+      state.assets.forEach(a => {
+        totalCost += Number(a.totalCost) || 0;
+        const holding = { firstTs: 0, avgPrice: a.avgPrice, buyPrice: a.avgPrice };
+        const price = getAssetPriceAt(a, klinesById[a.id], holding, t, now);
+        totalVal += (Number(a.quantity) || 0) * price;
       });
 
       points.push({
@@ -3620,7 +3605,7 @@ async function fetchPortfolioHistoricalPnl(period) {
       endMs: now,
       spanMs: win.spanMs,
       buckets: win.buckets,
-      clampedToStart: win.clampedToStart,
+      clampedToStart: false,
       source,
       points
     };
