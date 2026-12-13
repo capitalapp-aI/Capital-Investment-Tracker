@@ -3274,8 +3274,16 @@ function getFirstInvestmentTimestamp() {
 
 function getEffectivePnlWindow(period, now) {
   const cfg = PNL_PERIOD_CONFIG[period] || PNL_PERIOD_CONFIG['1D'];
-  const startMs = now - cfg.ms;
-  return { cfg, startMs, endMs: now, spanMs: cfg.ms, buckets: cfg.buckets, clampedToStart: false };
+  const rawStart = now - cfg.ms;
+  const firstTsRaw = getFirstInvestmentTimestamp();
+  const firstTs = firstTsRaw ? Math.min(firstTsRaw, now) : null;
+  const clampedToStart = Boolean(firstTs && firstTs > rawStart);
+  const startMs = clampedToStart ? firstTs : rawStart;
+  const spanMs = Math.max(1000, now - startMs);
+  const buckets = (clampedToStart && spanMs < 10 * 60 * 1000)
+    ? Math.max(2, Math.min(cfg.buckets, Math.ceil(spanMs / 60000) + 2))
+    : cfg.buckets;
+  return { cfg, startMs, endMs: now, spanMs, buckets, clampedToStart };
 }
 
 function chooseKlineParams(spanMs, fallbackCfg) {
@@ -3580,13 +3588,15 @@ async function fetchPortfolioHistoricalPnl(period) {
     const points = [];
 
     for (let i = 0; i < win.buckets; i++) {
-      const t = i === win.buckets - 1 ? now : win.startMs + (i + 1) * bucketMs;
+      const t = (win.clampedToStart && i === 0)
+        ? win.startMs
+        : (i === win.buckets - 1 ? now : win.startMs + (i + 1) * bucketMs);
       let totalVal = 0;
       let totalCost = 0;
 
       state.assets.forEach(a => {
         totalCost += Number(a.totalCost) || 0;
-        const holding = { firstTs: 0, avgPrice: a.avgPrice, buyPrice: a.avgPrice };
+        const holding = { firstTs: win.startMs, avgPrice: a.avgPrice, buyPrice: a.avgPrice };
         const price = getAssetPriceAt(a, klinesById[a.id], holding, t, now);
         totalVal += (Number(a.quantity) || 0) * price;
       });
@@ -3605,7 +3615,7 @@ async function fetchPortfolioHistoricalPnl(period) {
       endMs: now,
       spanMs: win.spanMs,
       buckets: win.buckets,
-      clampedToStart: false,
+      clampedToStart: win.clampedToStart,
       source,
       points
     };
@@ -3662,8 +3672,8 @@ function updatePnlSummaryDisplay(idx) {
 function formatAxisPnl(val) {
   const abs = Math.abs(val);
   const sign = val > 0 ? '+' : (val < 0 ? '-' : '');
-  if (abs >= 1000) return `${sign}$${(abs / 1000).toFixed(1)}K`;
-  if (abs >= 10) return `${sign}$${abs.toFixed(0)}`;
+  if (abs >= 1000) return `${sign}$${(abs / 1000).toFixed(2)}K`;
+  if (abs >= 100) return `${sign}$${abs.toFixed(1)}`;
   return `${sign}$${abs.toFixed(2)}`;
 }
 
@@ -3736,7 +3746,7 @@ function drawPnlBarChartSVG() {
   }
 
   const padL = 8;
-  const padR = 60;
+  const padR = 66;
   const padT = 14;
   const padB = 22;
   const plotW = Math.max(40, w - padL - padR);
@@ -6649,7 +6659,7 @@ function setupEvents() {
     const scrubPnl = (clientX) => {
       if (!_pnlBarsData || _pnlBarsData.length < 2) return;
       const rect = pnlSvg.getBoundingClientRect();
-      const padL = 8, padR = 60;
+      const padL = 8, padR = 66;
       const plotW = Math.max(1, rect.width - padL - padR);
       const rel = Math.max(0, Math.min(1, (clientX - rect.left - padL) / plotW));
       const idx = Math.round(rel * (_pnlBarsData.length - 1));
